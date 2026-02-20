@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shogi: The Way of the Warrior</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Snowfall Canvas -->
+    <canvas id="snowfall"></canvas>
+    
+    <!-- Floating Particles -->
+    <div class="floating-particles" id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-logo">將棋</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#board">Board</a></li>
+            <li><a href="#pieces">Pieces</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="#detailed-rules">Details</a></li>
+            <li><a href="#credits">Credits</a></li>
+        </ul>
+        <div class="nav-toggle">☰</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="title-fade">將棋</h1>
+            <h2 class="subtitle-fade">The Game of Generals</h2>
+            <p class="tagline-fade">Discover the ancient Japanese strategy game that has captivated warriors and scholars for centuries</p>
+            <div class="hero-buttons">
+                <a href="#history" class="glass-btn primary">Begin Journey</a>
+                <a href="#pieces" class="glass-btn secondary">Explore Pieces</a>
+            </div>
+        </div>
+        <div class="hero-decoration">
+            <div class="floating-piece" data-piece="王">王</div>
+            <div class="floating-piece" data-piece="飛">飛</div>
+            <div class="floating-piece" data-piece="角">角</div>
+            <div class="floating-piece" data-piece="金">金</div>
+            <div class="floating-piece" data-piece="桂">桂</div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="content-section">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>History & Origins</h2>
+        </div>
+        <div class="glass-card large">
+            <div class="card-content">
+                <h3>The Origins of Shogi</h3>
+                <p>Shogi (將棋), also known as Japanese chess, traces its roots back over a thousand years to the ancient Indian game of <em>chaturaṅga</em>. Through the Silk Road, this game traveled to Persia, then to the Islamic world, and eventually reached China, where it evolved into Xiangqi (Chinese chess).</p>
+                <p>The earliest form of Shogi, known as <em>Maō Shōgi</em> (King's Shogi), emerged in Japan during the Heian period (794-1185). This early version featured a much larger board with over 100 pieces and was played primarily by the aristocracy.</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">6th Century</div>
+                        <div class="timeline-content">Chaturaṅga originates in India</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">8th Century</div>
+                        <div class="timeline-content">Shogi arrives in Japan</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">12th Century</div>
+                        <div class="timeline-content">Maō Shogi becomes popular</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">16th Century</div>
+                        <div class="timeline-content">Modern Shogi rules established</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">1960s</div>
+                        <div class="timeline-content">Professional league formed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Board Section -->
+    <section id="board" class="content-section">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>The Shogi Board</h2>
+        </div>
+        <div class="glass-card large">
+            <div class="card-content">
+                <h3>Understanding the 9×9 Grid</h3>
+                <p>The Shogi board consists of a 9×9 grid, making it smaller than Xiangqi's board but larger than Western chess. The board is typically made of wood and features a distinct texture that adds to the game's traditional aesthetic.</p>
+                <div class="board-diagram">
+                    <div class="board-info-grid">
+                        <div class="info-box">
+                            <h4>9×9 Grid</h4>
+                            <p>81 squares total</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Two Zones</h4>
+                            <p>Enemy territory (top 3 rows for Gote)</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Starting Position</h4>
+                            <p>Each player has 20 pieces</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Promotion Zone</h4>
+                            <p>The last 3 rows of each side</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="special-zones">
+                    <div class="zone-card">
+                        <div class="zone-icon">🏯</div>
+                        <h4>Pawn's Star</h4>
+                        <p>The central file (5th column) where the Gold Generals are positioned. Named for its strategic importance.</p>
+                    </div>
+                    <div class="zone-card">
+                        <div class="zone-icon">⭐</div>
+                        <h4>Promotion Zone</h4>
+                        <p>Entering this zone allows pieces to promote, gaining enhanced movement abilities.</p>
+                    </div>
+                    <div class="zone-card">
+                        <div class="zone-icon">🎯</div>
+                        <h4>Drop Zone</h4>
+                        <p>Captured pieces can be dropped here to re-enter the game on your side.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pieces Section -->
+    <section id="pieces" class="content-section">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>The Pieces of War</h2>
+        </div>
+        
+        <!-- King Section -->
+        <div class="piece-category">
+            <h3 class="category-title">The Royal Family</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">王</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>King (Ō)</h4>
+                        <p class="piece-name">王將 / 玉將</p>
+                        <p class="piece-player">Sente (Attackers)</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>One square in any direction</p>
+                        </div>
+                        <p class="piece-desc">The most important piece. If captured, the game is lost. Can move one square in any of the eight directions.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card">
+                    <div class="piece-display gote">
+                        <span class="piece-char">玉</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>King (Gyoku)</h4>
+                        <p class="piece-name">王將 / 玉將</p>
+                        <p class="piece-player">Gote (Defenders)</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>One square in any direction</p>
+                        </div>
+                        <p class="piece-desc">The most important piece. If captured, the game is lost. Can move one square in any of the eight directions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gold Generals -->
+        <div class="piece-category">
+            <h3 class="category-title">The Gold Generals</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">金</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Gold General (Kin)</h4>
+                        <p class="piece-name">金將</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>One square forward, diagonally forward, or horizontally</p>
+                        </div>
+                        <p class="piece-desc">One of the most versatile pieces. Moves one square forward, forward-diagonally, or horizontally. Cannot move backward or diagonally backward.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card">
+                    <div class="piece-display gote">
+                        <span class="piece-char">金</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Gold General (Kin)</h4>
+                        <p class="piece-name">金將</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>One square backward, diagonally backward, or horizontally</p>
+                        </div>
+                        <p class="piece-desc">The defensive backbone. Moves one square backward, backward-diagonally, or horizontally. Essential for protecting the King.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Silver Generals -->
+        <div class="piece-category">
+            <h3 class="category-title">The Silver Generals</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">銀</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Silver General (Gin)</h4>
+                        <p class="piece-name">銀將</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Forward, forward-diagonally, or directly backward</p>
+                        </div>
+                        <p class="piece-desc">An agile piece that moves one square forward, forward-diagonally, or directly backward. Excellent for both offense and defense.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">全</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Promoted Silver (Narigin)</h4>
+                        <p class="piece-name">全</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Like Gold General</p>
+                        </div>
+                        <p class="piece-desc">After promotion, gains the movement of a Gold General while retaining its forward diagonal movement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knights -->
+        <div class="piece-category">
+            <h3 class="category-title">The Knights</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">桂</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Knight (Keima)</h4>
+                        <p class="piece-name">桂馬</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>L-shape: two squares forward + one sideways</p>
+                        </div>
+                        <p class="piece-desc">The only piece that can jump over other pieces. Moves in an L-shape, two squares forward and one to either side. Cannot retreat once promoted.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">圭</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Promoted Knight (Narikei)</h4>
+                        <p class="piece-name">圭</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Like Gold General</p>
+                        </div>
+                        <p class="piece_desc">After promotion, moves like a Gold General but loses the ability to move like a Knight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lances -->
+        <div class="piece-category">
+            <h3 class="category-title">The Lances</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">香</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Lance (Kyōsha)</h4>
+                        <p class="piece-name">香車</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Any number of squares directly forward</p>
+                        </div>
+                        <p class="piece-desc">A long-range piece that can move any number of squares directly forward. Like all pieces, can capture by landing on an opponent's piece.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">杏</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Promoted Lance (Narikyō)</h4>
+                        <p class="piece-name">杏</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Like Gold General</p>
+                        </div>
+                        <p class="piece-desc">After promotion, gains Gold General movement but loses the long-range forward movement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pawn -->
+        <div class="piece-category">
+            <h3 class="category-title">The Pawn</h3>
+            <div class="pieces-grid single">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">歩</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Pawn (Fu)</h4>
+                        <p class="piece-name">步兵</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>One square directly forward</p>
+                        </div>
+                        <p class="piece-desc">The smallest piece, but strategically important. Moves one square forward. Can promote to Gold General movement in Tokin form. Cannot be dropped on the last row or in front of another pawn (Pawn Drop Mate rule).</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">と</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Tokin (Promoted Pawn)</h4>
+                        <p class="piece-name">と</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Like Gold General</p>
+                        </div>
+                        <p class="piece-desc">One of the most powerful promoted pieces, moving exactly like a Gold General.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rook -->
+        <div class="piece-category">
+            <h3 class="category-title">The Rooks</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">飛</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Rook (Hisha)</h4>
+                        <p class="piece-name">飛車</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Any number of squares horizontally or vertically</p>
+                        </div>
+                        <p class="piece-desc">One of the most powerful pieces. Can move any number of squares horizontally or vertically. Can jump over own pieces but not opponents.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">龍</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Dragon (Ryū)</h4>
+                        <p class="piece-name">龍</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Rook + one square diagonally</p>
+                        </div>
+                        <p class="piece_desc">One of the two "Dragon" pieces. Combines Rook movement with one-square diagonal movement. Extremely powerful.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bishop -->
+        <div class="piece-category">
+            <h3 class="category-title">The Bishops</h3>
+            <div class="pieces-grid">
+                <div class="glass-card piece-card">
+                    <div class="piece-display sente">
+                        <span class="piece-char">角</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Bishop (Kaku)</h4>
+                        <p class="piece-name">角行</p>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Any number of squares diagonally</p>
+                        </div>
+                        <p class="piece-desc">A long-range piece that can move any number of squares diagonally. Two Bishops working together can cover the entire board.</p>
+                    </div>
+                </div>
+                <div class="glass-card piece-card promoted">
+                    <div class="piece-display sente promoted">
+                        <span class="piece-char">馬</span>
+                    </div>
+                    <div class="piece-info">
+                        <h4>Horse (Uma)</h4>
+                        <p class="piece-name">馬</p>
+                        <div class="promotion-badge">PROMOTED</div>
+                        <div class="piece-moves">
+                            <h5>Movement:</h5>
+                            <p>Bishop + one square orthogonally</p>
+                        </div>
+                        <p class="piece_desc">One of the two "Dragon" pieces. Combines Bishop movement with one-square horizontal/vertical movement. Devastating in the center of the board.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basic Rules Section -->
+    <section id="rules" class="content-section">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Basic Rules</h2>
+        </div>
+        <div class="glass-card large">
+            <div class="card-content">
+                <h3>How to Play Shogi</h3>
+                <p>Shogi is a two-player, perfect-information game played on a 9×9 board. Each player controls 20 pieces and takes turns moving one piece per turn. Unlike Western chess, captured pieces can be returned to the board.</p>
+                
+                <div class="rules-grid">
+                    <div class="rule-box">
+                        <div class="rule-icon">♟️</div>
+                        <h4>Setup</h4>
+                        <p>Place pieces in starting positions. Sente (先行) moves first.</p>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon">🎯</div>
+                        <h4>Movement</h4>
+                        <p>Each piece moves according to its unique pattern.</p>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon">✋</div>
+                        <h4>Capture</h4>
+                        <p>Move onto an opponent's piece to capture it. Captured pieces join your hand.</p>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon">⬆️</div>
+                        <h4>Promotion</h4>
+                        <p>Enter the enemy zone to promote pieces, gaining new movement.</p>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon">🔄</div>
+                        <h4>Drop</h4>
+                        <p>Re-enter captured pieces onto empty squares in your territory.</p>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon">👑</div>
+                        <h4>Checkmate</h4>
+                        <p>Capture the opponent's King to win.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Rules Section -->
+    <section id="detailed-rules" class="content-section">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Rules in Detail</h2>
+        </div>
+
+        <!-- Movement Detail -->
+        <div class="glass-card detail-card">
+            <div class="card-content">
+                <h3>Movement Patterns</h3>
+                <p>Each piece has a unique movement pattern. Understanding these is essential to playing Shogi.</p>
+                
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <h4>Step Pieces</h4>
+                        <p>Move only one square per turn: King, Gold, Silver, Knight, Lance, and Pawn.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Slide Pieces</h4>
+                        <p>Can move any number of squares in their directions: Rook, Bishop, Lance (forward only).</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Jump Pieces</h4>
+                        <p>Can jump over pieces: Knight (over any piece), Lance and Pawn (over own pieces only).</p>
+                    </div>
+                </div>
+
+                <div class="movement-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Piece</th>
+                                <th>Movement</th>
+                                <th>Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>King</td><td>All 8 directions</td><td>1 square</td></tr>
+                            <tr><td>Rook</td><td>Horizontal + Vertical</td><td>Unlimited</td></tr>
+                            <tr><td>Bishop</td><td>Diagonal</td><td>Unlimited</td></tr>
+                            <tr><td>Gold</td><td>Forward + sides + back-diagonal</td><td>1 square</td></tr>
+                            <tr><td>Silver</td><td>Forward + forward-diagonal + back</td><td>1 square</td></tr>
+                            <tr><td>Knight</td><td>L-shape forward</td><td>Jump 2</td></tr>
+                            <tr><td>Lance</td><td>Forward</td><td>Unlimited</td></tr>
+                            <tr><td>Pawn</td><td>Forward</td><td>1 square</td></tr>
+                            <tr><td>Dragon</td><td>Rook + diagonal 1</td><td>Mixed</td></tr>
+                            <tr><td>Horse</td><td>Bishop + orthogonal 1</td><td>Mixed</td></tr>
+                            <tr><td>Tokin/Nari*</td><td>Gold movement</td><td>1 square</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotion Detail -->
+        <div class="glass-card detail-card">
+            <div class="card-content">
+                <h3>Promotion System</h3>
+                <p>Promotion is one of Shogi's unique features, adding depth and strategy to the game.</p>
+                
+                <div class="promotion-rules">
+                    <div class="rule-section">
+                        <h4>When to Promote</h4>
+                        <ul>
+                            <li>A piece enters the opponent's territory (the last 3 ranks)</li>
+                            <li>A piece moves out from the opponent's territory</li>
+                            <li>A piece stays in opponent's territory for multiple turns</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-section">
+                        <h4>Promotion Results</h4>
+                        <ul>
+                            <li><strong>Rook → Dragon:</strong> Gains diagonal movement</li>
+                            <li><strong>Bishop → Horse:</strong> Gains orthogonal movement</li>
+                            <li><strong>Gold → Gold:</strong> No promotion available</li>
+                            <li><strong>Silver → Narigin:</strong> Gains Gold movement</li>
+                            <li><strong>Knight → Narikei:</strong> Gains Gold movement</li>
+                            <li><strong>Lance → Narikyo:</strong> Gains Gold movement</li>
+                            <li><strong>Pawn → Tokin:</strong> Gains Gold movement</li>
+                            <li><strong>King → King:</strong> Cannot promote (already max)</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-section">
+                        <h4>Declining Promotion</h4>
+                        <p>You can choose not to promote by moving out of the promotion zone in your next move. However, once a piece has entered the zone and you make another move within it, promotion becomes mandatory for that piece.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Capture & Drop Detail -->
+        <div class="glass-card detail-card">
+            <div class="card-content">
+                <h3>Capture & Drop</h3>
+                
+                <div class="capture-section">
+                    <h4>Capturing</h4>
+                    <p>To capture an opponent's piece, move your piece to the square occupied by the enemy piece. The captured piece is removed from the board and added to your "hand" (captured pieces).</p>
+                </div>
+
+                <div class="drop-section">
+                    <h4>Dropping</h4>
+                    <p>Unlike Western chess, captured pieces can be returned to the board as your own! This is called "dropping" a piece.</p>
+                    
+                    <div class="drop-rules">
+                        <div class="drop-rule">
+                            <span class="drop-icon">✓</span>
+                            <p><strong>Allowed:</strong> Drop anywhere in your territory</p>
+                        </div>
+                        <div class="drop-rule">
+                            <span class="drop-icon">✓</span>
+                            <p><strong>Allowed:</strong> Drop pawns in any file</p>
+                        </div>
+                        <div class="drop-rule">
+                            <span class="drop-icon">✗</span>
+                            <p><strong>Forbidden:</strong> Drop on the last rank (can't move)</p>
+                        </div>
+                        <div class="drop-rule">
+                            <span class="drop-icon">✗</span>
+                            <p><strong>Forbidden:</strong> Pawn drop checkmate (immediate)</p>
+                        </div>
+                        <div class="drop-rule">
+                            <span class="drop-icon">✗</span>
+                            <p><strong>Forbidden:</strong> Two pawns in same file ("Nifu")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Check & Checkmate Detail -->
+        <div class="glass-card detail-card">
+            <div class="card-content">
+                <h3>Check & Checkmate</h3>
+                
+                <div class="check-rules">
+                    <div class="rule-section">
+                        <h4>Check</h4>
+                        <p>A King is in "check" when an opponent's piece could capture it on their next move. You must respond to a check on your next turn.</p>
+                        
+                        <h5>Ways to Respond to Check:</h5>
+                        <ul>
+                            <li><strong>Block:</strong> Move a piece between the attacker and your King</li>
+                            <li><strong>Capture:</strong> Capture the attacking piece</li>
+                            <li><strong>Evade:</strong> Move your King to safety</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-section">
+                        <h4>Checkmate (Tsumu)</h4>
+                        <p>Checkmate occurs when your King is in check AND you have no legal moves to escape. The player who delivers checkmate wins!</p>
+                    </div>
+
+                    <div class="rule-section">
+                        <h4>Special Endings</h4>
+                        <ul>
+                            <li><strong>Jishogi (持久戦):</strong> Both Kings in promotion zones with no hope of checkmate - typically a draw</li>
+                            <li><strong>Sennichite (千日手):</strong> Same position repeated 4 times - game is declared no contest</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section id="strategy" class="content-section">
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Strategy</h2>
+        </div>
+        <div class="glass-card large">
+            <div class="card-content">
+                <h3>The Art of Shogi</h3>
+                <p>Mastering Shogi requires understanding both tactical maneuvers and strategic planning.</p>
+                
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>Opening (Opening)</h4>
+                        <p>Focus on developing pieces efficiently. Common openings include:</p>
+                        <ul>
+                            <li><strong>Static Rook:</strong> Keep Rook in its starting position</li>
+                            <li><strong>Ranging Rook:</strong> Move Rook to the center or enemy side</li>
+                            <li><strong>Side Rook:</strong> Develop Rook on the left or right side</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card">
+                        <h4>Middle Game</h4>
+                        <p>Attack and defense become critical:</p>
+                        <ul>
+                            <li>Control the center of the board</li>
+                            <li>Build a strong defense around your King</li>
+                            <li>Create threats to force opponent responses</li>
+                            <li>Prepare for promotion in the enemy zone</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card">
+                        <h4>End Game</h4>
+                        <p>When pieces are reduced, precision matters:</p>
+                        <ul>
+                            <li>Use your remaining pieces efficiently</li>
+                            <li>Promote any piece that reaches the zone</li>
+                            <li>King safety is less critical when fewer attackers exist</li>
+                            <li>Pawns become more valuable in the endgame</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card">
+                        <h4>Key Principles</h4>
+                        <ul>
+                            <li><strong>Flow:</strong> Develop pieces toward the enemy King</li>
+                            <li><strong>Balance:</strong> Balance offense and defense</li>
+                            <li><strong>Patience:</strong> Wait for the right moment to strike</li>
+                            <li><strong>Adapt:</strong> Adjust to your opponent's strategy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credits Section -->
+    <section id="credits" class="content-section credits-section">
+        <div class="section-header">
+            <span class="section-number">07</span>
+            <h2>Credits</h2>
+        </div>
+        <div class="glass-card credits-card">
+            <div class="card-content">
+                <div class="credits-title">將棋</div>
+                <p class="credits-subtitle">Shogi: The Way of the Warrior</p>
+                
+                <div class="credits-content">
+                    <p>This educational website was created to introduce players to the fascinating world of Shogi.</p>
+                    
+                    <div class="credits-sections">
+                        <div class="credit-section">
+                            <h4>Content Sources</h4>
+                            <p>Traditional Shogi rules and history</p>
+                            <p>Modern Shogi strategy and tactics</p>
+                        </div>
+                        <div class="credit-section">
+                            <h4>Design</h4>
+                            <p>Glass morphism UI design</p>
+                            <p>Winter anime aesthetic</p>
+                            <p>Interactive animations</p>
+                        </div>
+                        <div class="credit-section">
+                            <h4>Resources</h4>
+                            <p>Wikipedia - Shogi</p>
+                            <p>Shogi Museum</p>
+                            <p>81dojo.com</p>
+                        </div>
+                    </div>
+
+                    <div class="credits-thanks">
+                        <p> Special thanks to all Shogi players and enthusiasts who keep this ancient game alive.</p>
+                        <p>🈁 日本の將棋に敬意を表します 🈁</p>
+                    </div>
+
+                    <div class="credits-date">
+                        <p>Created: February 2026</p>
+                        <p>Tokyo, Japan</p>
+                    </div>
+                </div>
+
+                <div class="credits-piece-trail">
+                    <span>王</span><span>飛</span><span>角</span><span>金</span><span>銀</span><span>桂</span><span>香</span><span>歩</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+        <p>中将棋 - Chūshōgi (Dual Shogi)</p>
+        <p class="footer-note">This is a new educational project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
